@@ -44,7 +44,7 @@ export default function ProfileCard() {
             className="font-light mt-1"
             style={{ color: '#D7E2EA', opacity: 0.6, fontSize: 'clamp(0.75rem, 1.1vw, 0.9rem)' }}
           >
-            Software Developer & AI Engineer
+            Full Stack Developer | Building AI Agents
           </p>
         </div>
       </div>
