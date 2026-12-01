@@ -1,6 +1,10 @@
+import logging
 import os
 
 from dotenv import load_dotenv
+
+load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
@@ -10,7 +14,7 @@ try:
 except ImportError:
     from agent import run_agent
 
-load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))
+logger = logging.getLogger("uvicorn.error")
 
 ALLOWED_ORIGINS = [
     "http://localhost:5173",
@@ -53,6 +57,7 @@ async def chat(req: ChatRequest) -> ChatResponse:
     try:
         reply = await run_agent(history)
     except Exception:
+        logger.exception("Chatbot agent failed")
         reply = (
             "I'm having trouble reaching my AI service right now. "
             "Please try again in a few minutes, or email Farhan directly at "

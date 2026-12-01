@@ -3,15 +3,11 @@ import type { Project } from '../data/projects'
 
 interface ProjectCardProps {
   project: Project
-  index: number
 }
 
-export default function ProjectCard({ project, index }: ProjectCardProps) {
+export default function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <div
-      className="sticky top-24 md:top-32 h-[85vh]"
-      style={{ top: `${index * 28}px` }}
-    >
+    <div className="flex-shrink-0 w-[85vw] sm:w-[80vw] md:w-[72vw] lg:w-[66vw] h-[78vh] md:h-[80vh]">
       <div
         style={{
           background: '#0C0C0C',
@@ -52,19 +48,17 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
 
         {/* Bottom row - image grid */}
         <div className="flex flex-col md:flex-row gap-3 sm:gap-4 flex-1 min-h-0">
-          <div className="flex flex-row md:flex-col gap-3 sm:gap-4 md:w-[40%]">
+          <div className="flex flex-row md:flex-col gap-3 sm:gap-4 flex-1 md:flex-none md:w-[40%] min-h-0">
             <img
               src={project.col1Image1}
               alt={`${project.name} preview 1`}
-              className="w-1/2 md:w-full object-cover rounded-[20px] sm:rounded-[50px] md:rounded-[60px]"
-              style={{ height: 'clamp(80px, 20vw, 230px)' }}
+              className="w-1/2 md:w-full h-full object-cover rounded-[20px] sm:rounded-[50px] md:rounded-[60px] md:flex-1 md:min-h-0"
               loading="lazy"
             />
             <img
               src={project.col1Image2}
               alt={`${project.name} preview 2`}
-              className="w-1/2 md:w-full object-cover rounded-[20px] sm:rounded-[50px] md:rounded-[60px]"
-              style={{ height: 'clamp(100px, 28vw, 340px)' }}
+              className="w-1/2 md:w-full h-full object-cover rounded-[20px] sm:rounded-[50px] md:rounded-[60px] md:flex-1 md:min-h-0"
               loading="lazy"
             />
           </div>

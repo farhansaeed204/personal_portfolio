@@ -11,10 +11,11 @@ except ImportError:
 
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 
-PRIMARY_MODEL = os.getenv("OPENROUTER_MODEL", "nvidia/nemotron-3-super-120b-a12b:free")
+PRIMARY_MODEL = os.getenv("OPENROUTER_MODEL", "nvidia/nemotron-3-ultra-550b-a55b:free")
 FALLBACK_MODELS = [
-    "moonshotai/kimi-k2:free",
-    "openai/gpt-oss-20b:free",
+    "nvidia/nemotron-3.5-lightning:free",
+    "baidu/ernie-5.5-flash-preview:free",
+    "particle-ai/particle-1:free",
 ]
 MODELS = list(dict.fromkeys([PRIMARY_MODEL] + FALLBACK_MODELS))
 

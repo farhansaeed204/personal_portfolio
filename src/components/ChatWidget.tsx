@@ -13,7 +13,14 @@ const WELCOME: Message = {
     "Hi! I'm Farhan's AI assistant. Ask me about his skills, projects, services, or how to contact him.",
 }
 
-const SUGGESTIONS = ['What are his skills?', 'Tell me about Stokly', 'How can I hire him?']
+const SUGGESTIONS = [
+  'What are his skills?',
+  'Tell me about Doctor Plant',
+  'How do I connect KSOR MCP?',
+  'What is safestep?',
+  'Tell me about Stokly',
+  'How can I hire him?',
+]
 
 export default function ChatWidget() {
   const [open, setOpen] = useState(false)

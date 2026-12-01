@@ -11,9 +11,12 @@ KNOWLEDGE_CHUNKS: list[dict[str, str]] = [
     {
         "title": "About and Background",
         "text": (
-            "Farhan creates solutions that make work easier, like his inventory management "
-            "system Stokly. His focus is on AI-powered software, web applications, and "
-            "intelligent automation."
+            "Farhan creates solutions that make work easier and lives better — from Stokly "
+            "(an inventory management system for a client), Doctor Plant (AI plant disease "
+            "detection with a RAG chatbot), safestep (an offline obstacle-detection app for "
+            "blind and low-vision users), to KSOR MCP (an MCP server for a demo book) and "
+            "Flappy Bird (a web game). His focus is on AI-powered software, web applications, "
+            "and intelligent automation."
         ),
     },
     {
@@ -57,6 +60,59 @@ KNOWLEDGE_CHUNKS: list[dict[str, str]] = [
             "Stokly is a client inventory management system (Android APK). It is Farhan's "
             "inventory management solution that makes inventory work easier. Download: "
             "https://www.mediafire.com/file/6mv5ozv2w7ctquy/Stokly+Inventory+System.apk/file"
+        ),
+    },
+    {
+        "title": "Projects Overview",
+        "text": (
+            "Farhan's projects: Flappy Bird (a personal web game, live at "
+            "https://flappy-bird-play.vercel.app/), Stokly (a client inventory management "
+            "Android app), Doctor Plant (an AI plant disease detector with treatment advice, "
+            "recovery-time estimate, RAG chatbot, and report sharing, built for the BanoQabil "
+            "Hackathon), KSOR MCP (a Model Context Protocol server for a demo book), and "
+            "safestep (an offline obstacle-detection app that helps blind and low-vision users)."
+        ),
+    },
+    {
+        "title": "Project - Doctor Plant",
+        "text": (
+            "Doctor Plant is an AI-powered plant health app built for the BanoQabil Hackathon. "
+            "A user captures or uploads a photo of a plant and the app detects the disease, "
+            "estimates how badly the plant is affected (damage percentage), suggests a "
+            "fix/treatment, and gives an estimated recovery time. It also includes a RAG "
+            "chatbot so users can discuss their plant's health and ask follow-up questions, "
+            "and an option to share or download a report. Live demo: "
+            "https://banoqabilhackathon.vercel.app/"
+        ),
+    },
+    {
+        "title": "Project - KSOR MCP",
+        "text": (
+            "KSOR MCP is a Model Context Protocol (MCP) server built for a demo book. It "
+            "exposes the demo book's content and features as MCP tools so AI assistants such "
+            "as Claude can connect to it and use it. Live site: https://ksor-nine.vercel.app/ . "
+            "MCP endpoint: https://ksor-nine.vercel.app/mcp"
+        ),
+    },
+    {
+        "title": "KSOR MCP - How to Connect",
+        "text": (
+            "To connect the KSOR MCP server to Claude: 1) Open Claude. 2) Go to the "
+            "plugin/connectors section in Settings. 3) Click Add. 4) Select 'Add connector'. "
+            "5) Enter a name of your choice (for example, KSOR MCP). 6) Enter the URL "
+            "https://ksor-nine.vercel.app/mcp . 7) Save and connect. After that, Claude can "
+            "use the KSOR MCP tools from the demo book."
+        ),
+    },
+    {
+        "title": "Project - safestep",
+        "text": (
+            "safestep is an accessibility app for blind and low-vision people that helps them "
+            "detect obstacles. Using the phone camera, it detects vehicles, animals, and "
+            "furniture. It gives voice alerts in both English and Urdu stating the obstacle and "
+            "its approximate distance in meters (for example, 'obstacle at 2 meters'), along "
+            "with vibration and directional beeps to guide the user around obstacles. The app "
+            "works offline. Live demo: https://safestep-zerobyte.vercel.app/"
         ),
     },
     {

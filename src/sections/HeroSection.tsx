@@ -103,7 +103,7 @@ export default function HeroSection() {
             className="max-w-[200px] sm:max-w-[220px] md:max-w-[260px] text-center sm:text-left font-light uppercase tracking-wide leading-snug"
             style={{ color: '#D7E2EA', fontSize: 'clamp(0.6rem, 1.4vw, 1.5rem)' }}
           >
-            a developer building AI-powered solutions and modern web applications
+            a developer building AI-powered solutions and modern web & mobile applications
           </p>
         </FadeIn>
         <FadeIn delay={0.5} y={20}>

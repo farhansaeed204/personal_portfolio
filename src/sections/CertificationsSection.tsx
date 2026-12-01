@@ -1,4 +1,4 @@
-import { Award } from 'lucide-react'
+import { Award, ExternalLink } from 'lucide-react'
 import FadeIn from '../components/FadeIn'
 import { CERTIFICATIONS } from '../data/certifications'
 
@@ -19,8 +19,8 @@ export default function CertificationsSection() {
       </FadeIn>
 
       <div className="max-w-3xl mx-auto flex flex-col gap-6">
-        {CERTIFICATIONS.map((cert, i) => (
-          <FadeIn key={cert.name} delay={i * 0.12} y={20}>
+        {CERTIFICATIONS.map((cert, i) => {
+          const card = (
             <div
               className="flex flex-col sm:flex-row items-start gap-4 sm:gap-6 p-6 sm:p-8 rounded-[24px]"
               style={{
@@ -59,26 +59,54 @@ export default function CertificationsSection() {
                 </p>
               </div>
 
-              <span
-                className="flex-shrink-0 text-xs font-medium uppercase tracking-wider px-4 py-1.5 rounded-full self-start sm:self-center sm:ml-auto"
-                style={{
-                  color: cert.status === 'completed' ? '#4ADE80' : '#FBBF24',
-                  background:
-                    cert.status === 'completed'
-                      ? 'rgba(74,222,128,0.1)'
-                      : 'rgba(251,191,36,0.1)',
-                  border: `1px solid ${
-                    cert.status === 'completed'
-                      ? 'rgba(74,222,128,0.25)'
-                      : 'rgba(251,191,36,0.25)'
-                  }`,
-                }}
-              >
-                {cert.status === 'completed' ? 'Completed' : 'In Progress'}
-              </span>
+              <div className="flex items-center gap-3 self-start sm:self-center sm:ml-auto flex-shrink-0">
+                {cert.url && (
+                  <ExternalLink
+                    size={16}
+                    strokeWidth={1.5}
+                    color="#D7E2EA"
+                    className="opacity-50 group-hover:opacity-100 transition-opacity"
+                  />
+                )}
+                <span
+                  className="text-xs font-medium uppercase tracking-wider px-4 py-1.5 rounded-full"
+                  style={{
+                    color: cert.status === 'completed' ? '#4ADE80' : '#FBBF24',
+                    background:
+                      cert.status === 'completed'
+                        ? 'rgba(74,222,128,0.1)'
+                        : 'rgba(251,191,36,0.1)',
+                    border: `1px solid ${
+                      cert.status === 'completed'
+                        ? 'rgba(74,222,128,0.25)'
+                        : 'rgba(251,191,36,0.25)'
+                    }`,
+                  }}
+                >
+                  {cert.status === 'completed' ? 'Completed' : 'In Progress'}
+                </span>
+              </div>
             </div>
-          </FadeIn>
-        ))}
+          )
+
+          return (
+            <FadeIn key={cert.name} delay={i * 0.12} y={20}>
+              {cert.url ? (
+                <a
+                  href={cert.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`View ${cert.name} certificate`}
+                  className="group block rounded-[24px] transition-all duration-200 hover:-translate-y-0.5 hover:opacity-95"
+                >
+                  {card}
+                </a>
+              ) : (
+                card
+              )}
+            </FadeIn>
+          )
+        })}
       </div>
     </section>
   )
