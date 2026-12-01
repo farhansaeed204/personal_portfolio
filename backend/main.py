@@ -56,8 +56,9 @@ async def chat(req: ChatRequest) -> ChatResponse:
         history = [{"role": "user", "content": "Hello"}]
     try:
         reply = await run_agent(history)
-    except Exception:
+    except Exception as exc:
         logger.exception("Chatbot agent failed")
+        print(f"Chatbot agent failed: {type(exc).__name__}: {exc}", flush=True)
         reply = (
             "I'm having trouble reaching my AI service right now. "
             "Please try again in a few minutes, or email Farhan directly at "
