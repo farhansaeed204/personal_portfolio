@@ -10,9 +10,11 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 try:
-    from .agent import run_agent
+    from . import agent as agent_module
+    from .agent import MODELS, run_agent
 except ImportError:
-    from agent import run_agent
+    import agent as agent_module
+    from agent import MODELS, run_agent
 
 logger = logging.getLogger("uvicorn.error")
 
@@ -68,5 +70,35 @@ async def chat(req: ChatRequest) -> ChatResponse:
 
 
 @app.get("/api/health")
-async def health() -> dict[str, str]:
-    return {"status": "ok", "model": os.getenv("OPENROUTER_MODEL", "default")}
+async def health() -> dict[str, object]:
+    return {
+        "status": "ok",
+        "model": os.getenv("OPENROUTER_MODEL", "default"),
+        "models": MODELS,
+    }
+
+
+@app.get("/api/diag")
+async def diag() -> dict[str, object]:
+    key = os.getenv("OPENROUTER_API_KEY", "")
+    info: dict[str, object] = {
+        "key_present": bool(key),
+        "key_length": len(key),
+        "env_model": os.getenv("OPENROUTER_MODEL"),
+        "models": MODELS,
+        "last_error": agent_module.LAST_ERROR,
+    }
+    if key:
+        try:
+            import httpx
+
+            async with httpx.AsyncClient(timeout=15) as client:
+                resp = await client.get(
+                    "https://openrouter.ai/api/v1/models",
+                    headers={"Authorization": f"Bearer {key}"},
+                )
+            info["openrouter_status"] = resp.status_code
+            info["openrouter_note"] = "ok" if resp.status_code == 200 else resp.text[:200]
+        except Exception as exc:  # noqa: BLE001 - diagnostic only
+            info["openrouter_error"] = f"{type(exc).__name__}: {exc}"
+    return info
