@@ -4,7 +4,7 @@ import ContactButton from '../components/ContactButton'
 import ProfileCard from '../components/ProfileCard'
 
 const ABOUT_TEXT =
-  "I'm a developer passionate about building AI-powered software and intelligent agents. With expertise in Python, TypeScript, and JavaScript, I create solutions that make work easier — like my inventory management system Stokly. I focus on using AI tools and technologies to build modern, efficient applications."
+  "I'm a Full Stack Developer and AI Engineer focused on building modern software, AI-powered applications, and intelligent agents. I work with Python, TypeScript, and JavaScript to develop practical, scalable, and user-focused solutions. My interests lie in AI integration, agentic systems, and modern web technologies, where I combine software engineering with emerging AI capabilities to create smarter and more efficient digital experiences. I'm driven by curiosity, continuous improvement, and a passion for turning complex ideas into meaningful solutions."
 
 export default function AboutSection() {
   return (
